@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "@fontsource/berkshire-swash/latin.css";
+@import "@fontsource/berkshire-swash/latin-ext.css";
+@import "@fontsource-variable/nunito/index.css";
+
+@theme {
+  --color-night: #2b0a13;
+  --color-berry: #cf2136;
+  --color-amber: #ffb84d;
+  --color-lavender: #c9b8ff;
+  --color-ivory: #f6f0e6;
+  --font-display: "Berkshire Swash", Georgia, serif;
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+  --breakpoint-desk: 1140px;
+}
+
+@layer base {
+  html { background: var(--color-night); color-scheme: dark; overflow-x: clip; }
+  body { background: var(--color-night); color: var(--color-ivory); font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  h1 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  h2, h3 { font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
+}
+
+/* Ağacı yatay sürükleme çevirir, dikey sürükleme sayfayı kaydırır */
+.stage { touch-action: pan-y; }
+.stage.can-turn { cursor: grab; }
+.stage.can-turn:active { cursor: grabbing; }
+
+/* Hat adları: ışıkla yazılmış harflerin altındaki yazı */
+.sign { color: color-mix(in srgb, var(--light) 45%, white); text-shadow: 0 0 3px var(--color-night), 0 1px 5px var(--color-night), 0 0 12px var(--light); touch-action: pan-y; }
+.sign:hover { color: white; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Süsler */
+.orn { position: absolute; z-index: var(--z, 5); transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))); border-radius: 50%; touch-action: pan-y; }
+.orn:hover, .orn:focus-visible { z-index: 20; }
+.orn > .art { width: 110%; height: 110%; margin: -5%; max-width: none; }
+.orn .art { display: block; overflow: visible; transition: transform .22s ease-out, filter .5s, opacity .35s; }
+.orn .halo { --lo: .3; --hi: .55; position: absolute; inset: -60%; border-radius: 50%; opacity: var(--hi); pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 78%, transparent) 0, color-mix(in srgb, var(--glow) 26%, transparent) 36%, transparent 68%);
+  animation: glow var(--t, 3s) ease-in-out var(--d, 0s) infinite; }
+/* Camın içinden vuran ışık */
+.orn .lume { --lo: .1; --hi: .34; position: absolute; inset: 16% 10% 4%; border-radius: 50%; opacity: var(--hi); pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle at 46% 46%, color-mix(in srgb, var(--glow) 55%, white) 0, var(--glow) 30%, transparent 68%);
+  animation: glow var(--t, 3s) ease-in-out var(--d, 0s) infinite; }
+.orn .glint { position: absolute; left: 8%; top: 12%; width: 52%; height: 52%; pointer-events: none; opacity: 0; overflow: visible;
+  animation: glint calc(var(--t, 3s) * 1.6) linear var(--d, 0s) infinite; }
+@keyframes glow { 0%, 100% { opacity: var(--lo); } 50% { opacity: var(--hi); } }
+@keyframes glint { 0%, 76% { opacity: 0; transform: scale(.2) rotate(-25deg); } 88% { opacity: 1; transform: scale(1) rotate(0); } 100% { opacity: 0; transform: scale(.2) rotate(25deg); } }
+.orn[data-lit="false"] .art { filter: brightness(.98) saturate(1.12); }
+.orn[data-lit="true"] .art { filter: brightness(1.22) saturate(1.15); }
+.orn[data-lit="true"] .halo { --lo: .85; --hi: 1; inset: -80%; }
+.orn[data-lit="true"] .lume { --lo: .55; --hi: .85; }
+.orn[data-lit="true"] .glint { animation-duration: calc(var(--t, 3s) * 1.2); left: 0; top: 4%; width: 68%; height: 68%; }
+.orn[data-muted="true"] :is(.lume, .glint) { display: none; }
+.orn[data-muted="true"] .art { opacity: .2; }
+.orn[data-muted="true"] .halo { display: none; }
+.orn[data-active="true"] .ring { opacity: 1; }
+.orn .ring { position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--color-ivory); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.orn:focus-visible .art { transform: scale(1.14); }
+.orn .tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 210px;
+  padding: 5px 10px; border-radius: 5px; background: var(--color-ivory); color: var(--color-night); font-size: 13px; line-height: 1.3; font-weight: 500;
+  text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .15s; pointer-events: none; }
+.orn:focus-visible .tip { opacity: 1; visibility: visible; }
+@media (hover: hover) {
+  .orn:hover .art { transform: scale(1.14); }
+  .orn:hover .tip { opacity: 1; visibility: visible; }
+}
+
+.stage.can-turn:active .tip { visibility: hidden; }
+
+.star-btn .art { filter: drop-shadow(0 0 10px rgb(255 184 77 / .5)); }
+.star-btn[data-full="true"] .art { filter: brightness(1.18) drop-shadow(0 0 12px #ffe2a8) drop-shadow(0 0 34px #ffb84d); }
+.star-btn[data-full="true"] .halo { opacity: 1; inset: -130%; animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .62; } }
+
+/* Gökyüzü: bordo gece, ağacın çevresinde daha sıcak kırmızı */
+.sky { background: radial-gradient(90% 75% at 50% 42%, #741728 0, #561120 38%, #390c18 72%, #2b0a13 100%); }
+
+/* Işıktan açılan kart */
+.lightcard { background: radial-gradient(120% 70% at 50% -8%, color-mix(in srgb, var(--glow) 62%, white) 0, color-mix(in srgb, var(--glow) 16%, #fffaf1) 46%, #fffaf1 78%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--glow) 45%, white), 0 0 34px color-mix(in srgb, var(--glow) 65%, transparent), 0 0 110px color-mix(in srgb, var(--glow) 38%, transparent); }
+.lightcard [data-light] { background: radial-gradient(circle, #fff 0 22%, color-mix(in srgb, var(--glow) 45%, white) 58%, var(--glow)); }
+.lightcard .hero { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--glow) 80%, white)) drop-shadow(0 6px 10px rgb(60 10 20 / .25)); }
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+.settle { animation: settle .3s ease-out; }
+/* Sonraki / Önceki: yeni ışık ağaçta bir kez patlar */
+@keyframes burst { from { transform: scale(.4); opacity: 1; border-width: 10px; } to { transform: scale(2.6); opacity: 0; border-width: 1px; } }
+.orn[data-active="true"]::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--glow); opacity: 0; pointer-events: none; animation: burst .7s ease-out; }
+
+/* Hediye kutuları */
+.gift { z-index: 12; }
+.gift[data-open="true"] { z-index: 31; }
+.gift[data-open="true"] .lid { pointer-events: none; }
+.gift .lid { transform-box: fill-box; transform-origin: 50% 90%; transition: transform .35s ease-in; }
+.gift .inside { pointer-events: none; opacity: 0; transition: opacity .15s; }
+.gift[data-open="true"] .inside { opacity: 1; }
+.gift[data-open="true"] .lid { transform: translate(calc(var(--side) * 22px), 9px) rotate(calc(var(--side) * 46deg)); animation: lid .62s cubic-bezier(.3, .1, .4, 1); }
+.gift .beam { opacity: 0; }
+.gift[data-open="true"] .beam { animation: beam .8s ease-out .1s; }
+@keyframes beam { 30% { opacity: 1; } }
+@keyframes lid { 0% { transform: none; } 40% { transform: translate(calc(var(--side) * 8px), -34px) rotate(calc(var(--side) * 16deg)); } }
+.gift[data-open="true"] .tip { display: none; }
+@media (hover: hover) { .gift:not([data-open="true"]):hover .lid { transform: translateY(-5px) rotate(-4deg); } }
+
+.coupon { filter: drop-shadow(0 0 22px rgb(255 200 110 / .55)) drop-shadow(0 14px 22px rgb(30 4 10 / .5)); transform-origin: var(--ox) 100%; animation: rise .72s cubic-bezier(.2, 1.15, .4, 1) .2s backwards; }
+@keyframes rise { 0% { transform: translateY(34px) scale(.12, .1); opacity: 0; } 15% { opacity: 1; } 55% { transform: translateY(-14px) scale(.5, .8); } 100% { transform: none; } }
+/* Kâğıdın iki yanındaki kupon çentikleri, kesik çizgiyle aynı hizada (alttan) */
+.coupon-paper { --cut: 105px; border-radius: 14px; background: linear-gradient(#fffaf1, #fbeed8);
+  mask: radial-gradient(circle 11px at 0 calc(100% - var(--cut)), transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% calc(100% - var(--cut)), transparent 97%, #000) right / 51% 100% no-repeat; }
+.coupon-cut { border-top: 2px dashed rgb(43 10 19 / .3); margin-inline: -8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orn[data-lit="true"] .glint { opacity: .9; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
